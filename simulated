@@ -1,0 +1,27 @@
+import json
+import random
+import time
+
+def generate_random_coordinates():
+    # Generate random coordinates
+    lat = random.uniform(28.0, 29.0)  # Modify the latitude range as needed
+    lon = random.uniform(76.0, 78.0)  # Modify the longitude range as needed
+    return {"lat": lat, "lon": lon}
+
+def update_bus_locations(num_buses=5):
+    bus_locations = {}
+    
+    for i in range(num_buses):
+        bus_number = f"Bus_{202 + i}"  # Change starting bus number as required
+        bus_locations[bus_number] = generate_random_coordinates()
+    
+    return bus_locations
+
+if __name__ == "__main__":
+    while True:
+        locations = update_bus_locations()
+        with open('data.json', 'w') as outfile:
+            json.dump(locations, outfile, indent=4)
+
+        print("Bus locations updated.")
+        time.sleep(5)  # Sleep for 5 seconds before updating again
